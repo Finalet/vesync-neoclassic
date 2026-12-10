@@ -1,13 +1,16 @@
 """Tests for the Levoit NeoClassic 650S humidifier."""
 
+from datetime import timedelta
 from typing import Any
 
+from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from homeassistant.components.humidifier import (
     DOMAIN as HUMIDIFIER_DOMAIN,
+    HumidifierAction,
     HumidifierEntityStateAttribute,
     HumidifierService,
     HumidifierServiceArgument,
@@ -31,12 +34,13 @@ from homeassistant.components.select import (
     SelectServiceArgument,
 )
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN, SwitchService
-from homeassistant.const import STATE_OFF, STATE_ON, TargetKey
+from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN, TargetKey
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util.unit_system import US_CUSTOMARY_SYSTEM
 
 from .common import mock_devices_response
+from custom_components.vesync.const import UPDATE_INTERVAL
 
 DEVICE = "NeoClassic 650S"
 HUMIDIFIER = "humidifier.neoclassic_650s"
@@ -48,6 +52,8 @@ AUTO_STOP = "switch.neoclassic_650s_auto_off"
 MIST_LEVEL = "number.neoclassic_650s_mist_level"
 HUMIDITY = "sensor.neoclassic_650s_humidity"
 TEMPERATURE = "sensor.neoclassic_650s_temperature"
+CURRENT_MIST_LEVEL = "sensor.neoclassic_650s_current_mist_level"
+TIMER_END = "sensor.neoclassic_650s_timer_end"
 WATER_EMPTY = "binary_sensor.neoclassic_650s_low_water"
 TANK_LIFTED = "binary_sensor.neoclassic_650s_water_tank_lifted"
 
@@ -96,6 +102,10 @@ async def test_entities(
     assert humidifier.attributes[HumidifierEntityStateAttribute.CURRENT_HUMIDITY] == 42
     assert humidifier.attributes["min_humidity"] == 20
     assert humidifier.attributes["max_humidity"] == 90
+    assert (
+        humidifier.attributes[HumidifierEntityStateAttribute.ACTION]
+        == HumidifierAction.HUMIDIFYING
+    )
 
     light = hass.states.get(NIGHT_LIGHT)
     assert light.state == STATE_ON
@@ -121,6 +131,9 @@ async def test_entities(
     assert hass.states.get(DISPLAY).state == STATE_ON
     assert hass.states.get(AUTO_STOP).state == STATE_ON
     assert hass.states.get(MIST_LEVEL).state == "3"
+    # The set level is 3, the unit is misting at 2
+    assert hass.states.get(CURRENT_MIST_LEVEL).state == "2"
+    assert hass.states.get(TIMER_END).state == STATE_UNKNOWN
     assert hass.states.get(HUMIDITY).state == "42"
     assert hass.states.get(TEMPERATURE).state == "80.0"
     assert hass.states.get(WATER_EMPTY).state == STATE_OFF
@@ -268,6 +281,10 @@ async def test_humidifier_controls(
     assert humidifier.state == STATE_OFF
     assert humidifier.attributes[HumidifierEntityStateAttribute.MODE] == "sleep"
     assert humidifier.attributes[HumidifierEntityStateAttribute.HUMIDITY] == 65
+    assert (
+        humidifier.attributes[HumidifierEntityStateAttribute.ACTION]
+        == HumidifierAction.OFF
+    )
     assert hass.states.get(MIST_LEVEL).state == "5"
 
 
@@ -318,3 +335,61 @@ async def test_display_needs_power(
 
     assert err.value.translation_key == "display_requires_power"
     assert _sent_commands(aioclient_mock) == []
+
+
+@pytest.mark.parametrize(
+    ("details", "expected"),
+    [
+        pytest.param({"powerSwitch": 0}, HumidifierAction.OFF, id="off"),
+        pytest.param({"waterLacksState": 1}, HumidifierAction.IDLE, id="no_water"),
+        pytest.param({"waterTankLifted": 1}, HumidifierAction.IDLE, id="tank_lifted"),
+        pytest.param({"autoStopState": 1}, HumidifierAction.IDLE, id="target_reached"),
+        pytest.param(
+            {"powerSwitch": 0, "waterLacksState": 1},
+            HumidifierAction.OFF,
+            id="off_without_water",
+        ),
+    ],
+)
+async def test_humidifier_action(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    details: dict[str, Any],
+    expected: HumidifierAction,
+) -> None:
+    """The humidifier reports idle while on but not misting."""
+    await _setup(hass, config_entry, aioclient_mock, details)
+
+    humidifier = hass.states.get(HUMIDIFIER)
+    assert humidifier.attributes[HumidifierEntityStateAttribute.ACTION] == expected
+
+
+@pytest.mark.freeze_time("2026-12-10 12:00:00+00:00")
+async def test_timer_end(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """The timer end follows the remaining time the device reports."""
+    await _setup(hass, config_entry, aioclient_mock, {"timerRemain": 3600})
+    assert hass.states.get(TIMER_END).state == "2026-12-10T13:00:00+00:00"
+
+    async def refresh(timer_remain: int) -> str:
+        """Poll the device once the update interval has passed."""
+        aioclient_mock.clear_requests()
+        mock_devices_response(aioclient_mock, DEVICE, {"timerRemain": timer_remain})
+        freezer.tick(timedelta(seconds=UPDATE_INTERVAL + 1))
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done(wait_background_tasks=True)
+        return hass.states.get(TIMER_END).state
+
+    # Counting down with the clock keeps the end time
+    assert await refresh(3600 - UPDATE_INTERVAL - 1) == "2026-12-10T13:00:00+00:00"
+    # A cloud status that lags a poll behind stays within the variance
+    assert await refresh(3600 - UPDATE_INTERVAL - 1) == "2026-12-10T13:00:00+00:00"
+    # Extended in the app: the end time moves
+    assert await refresh(7200) == "2026-12-10T14:03:03+00:00"
+    # Cancelled in the app
+    assert await refresh(0) == STATE_UNKNOWN

@@ -1683,11 +1683,20 @@ class NeoClassic650s(BypassV2Mixin, VeSyncHumidifier):
         # ** errorCodes
         # ** lampSwitch
         # ** scheduleCount
-        # ** timerRemain
         # ** totalWorkTime
         # ** powerSwitch
         self.state.device_status = DeviceStatus.from_int(resp_model.powerSwitch)
         self.state.connection_status = ConnectionStatus.ONLINE
+        # ** timerRemain
+        # Seconds left on the app's timer, 0 when none is set. As for the other
+        # models, the timer's action is taken to be the opposite of the power.
+        if resp_model.timerRemain > 0:
+            self.state.timer = Timer(
+                resp_model.timerRemain,
+                DeviceStatus.from_bool(not resp_model.powerSwitch),
+            )
+        else:
+            self.state.timer = None
         # ** workMode
         self.state.mode = self._reverse_mist_modes.get(resp_model.workMode)
         if self.state.mode is None:

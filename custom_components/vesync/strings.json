@@ -214,6 +214,9 @@
           "standby": "[%key:common::state::standby%]"
         }
       },
+      "current_mist_level": {
+        "name": "Current mist level"
+      },
       "current_power": {
         "name": "Current power"
       },
@@ -249,6 +252,9 @@
       },
       "preheat_set_time_basket": {
         "name": "Basket {basket} preheating set time"
+      },
+      "timer_end": {
+        "name": "Timer end"
       },
       "voc": {
         "name": "Volatile organic compounds"
