@@ -2829,6 +2829,43 @@
       'device_id': <DeviceEntry identifiers=[('vesync', '200s-humidifier4321')]>,
       'disabled_by': None,
       'domain': 'sensor',
+      'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+      'entity_id': 'sensor.humidifier_200s_current_mist_level',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'object_id_base': 'Current mist level',
+      'options': dict({
+      }),
+      'original_device_class': None,
+      'original_icon': None,
+      'original_name': 'Current mist level',
+      'platform': 'vesync',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': 'current_mist_level',
+      'unique_id': '200s-humidifier4321-current_mist_level',
+      'unit_of_measurement': None,
+    }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': dict({
+        <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      }),
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('vesync', '200s-humidifier4321')]>,
+      'disabled_by': None,
+      'domain': 'sensor',
       'entity_category': None,
       'entity_id': 'sensor.humidifier_200s_humidity',
       'has_entity_name': True,
@@ -2853,6 +2890,20 @@
       'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
   ])
+# ---
+# name: test_sensor_state[Humidifier 200s][sensor.humidifier_200s_current_mist_level]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Humidifier 200s Current mist level',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.humidifier_200s_current_mist_level',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '6',
+  })
 # ---
 # name: test_sensor_state[Humidifier 200s][sensor.humidifier_200s_humidity]
   StateSnapshot({
@@ -2955,6 +3006,43 @@
       'device_id': <DeviceEntry identifiers=[('vesync', '6000s')]>,
       'disabled_by': None,
       'domain': 'sensor',
+      'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+      'entity_id': 'sensor.humidifier_6000s_current_mist_level',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'object_id_base': 'Current mist level',
+      'options': dict({
+      }),
+      'original_device_class': None,
+      'original_icon': None,
+      'original_name': 'Current mist level',
+      'platform': 'vesync',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': 'current_mist_level',
+      'unique_id': '6000s-current_mist_level',
+      'unit_of_measurement': None,
+    }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': dict({
+        <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      }),
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('vesync', '6000s')]>,
+      'disabled_by': None,
+      'domain': 'sensor',
       'entity_category': None,
       'entity_id': 'sensor.humidifier_6000s_temperature',
       'has_entity_name': True,
@@ -3019,6 +3107,20 @@
       'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
   ])
+# ---
+# name: test_sensor_state[Humidifier 6000s][sensor.humidifier_6000s_current_mist_level]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Humidifier 6000s Current mist level',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.humidifier_6000s_current_mist_level',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '1',
+  })
 # ---
 # name: test_sensor_state[Humidifier 6000s][sensor.humidifier_6000s_filter_lifetime]
   StateSnapshot({
@@ -3115,6 +3217,43 @@
       'device_id': <DeviceEntry identifiers=[('vesync', '600s-humidifier')]>,
       'disabled_by': None,
       'domain': 'sensor',
+      'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+      'entity_id': 'sensor.humidifier_600s_current_mist_level',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'object_id_base': 'Current mist level',
+      'options': dict({
+      }),
+      'original_device_class': None,
+      'original_icon': None,
+      'original_name': 'Current mist level',
+      'platform': 'vesync',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': 'current_mist_level',
+      'unique_id': '600s-humidifier-current_mist_level',
+      'unit_of_measurement': None,
+    }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': dict({
+        <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      }),
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('vesync', '600s-humidifier')]>,
+      'disabled_by': None,
+      'domain': 'sensor',
       'entity_category': None,
       'entity_id': 'sensor.humidifier_600s_humidity',
       'has_entity_name': True,
@@ -3139,6 +3278,20 @@
       'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
   ])
+# ---
+# name: test_sensor_state[Humidifier 600S][sensor.humidifier_600s_current_mist_level]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Humidifier 600S Current mist level',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.humidifier_600s_current_mist_level',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '6',
+  })
 # ---
 # name: test_sensor_state[Humidifier 600S][sensor.humidifier_600s_humidity]
   StateSnapshot({
@@ -3278,6 +3431,43 @@
       'device_id': <DeviceEntry identifiers=[('vesync', 'sprout-humidifier')]>,
       'disabled_by': None,
       'domain': 'sensor',
+      'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+      'entity_id': 'sensor.humidifier_sprout_current_mist_level',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'object_id_base': 'Current mist level',
+      'options': dict({
+      }),
+      'original_device_class': None,
+      'original_icon': None,
+      'original_name': 'Current mist level',
+      'platform': 'vesync',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': 'current_mist_level',
+      'unique_id': 'sprout-humidifier-current_mist_level',
+      'unit_of_measurement': None,
+    }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': dict({
+        <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      }),
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('vesync', 'sprout-humidifier')]>,
+      'disabled_by': None,
+      'domain': 'sensor',
       'entity_category': None,
       'entity_id': 'sensor.humidifier_sprout_temperature',
       'has_entity_name': True,
@@ -3342,6 +3532,20 @@
       'unit_of_measurement': <UnitOfRatio.PERCENTAGE: '%'>,
     }),
   ])
+# ---
+# name: test_sensor_state[Humidifier Sprout][sensor.humidifier_sprout_current_mist_level]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Humidifier Sprout Current mist level',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.humidifier_sprout_current_mist_level',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '1',
+  })
 # ---
 # name: test_sensor_state[Humidifier Sprout][sensor.humidifier_sprout_filter_lifetime]
   StateSnapshot({
@@ -3490,6 +3694,78 @@
       'device_id': <DeviceEntry identifiers=[('vesync', 'neoclassic650s')]>,
       'disabled_by': None,
       'domain': 'sensor',
+      'entity_category': <EntityCategory.DIAGNOSTIC: 'diagnostic'>,
+      'entity_id': 'sensor.neoclassic_650s_current_mist_level',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'object_id_base': 'Current mist level',
+      'options': dict({
+      }),
+      'original_device_class': None,
+      'original_icon': None,
+      'original_name': 'Current mist level',
+      'platform': 'vesync',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': 'current_mist_level',
+      'unique_id': 'neoclassic650s-current_mist_level',
+      'unit_of_measurement': None,
+    }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': None,
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('vesync', 'neoclassic650s')]>,
+      'disabled_by': None,
+      'domain': 'sensor',
+      'entity_category': None,
+      'entity_id': 'sensor.neoclassic_650s_timer_end',
+      'has_entity_name': True,
+      'hidden_by': None,
+      'icon': None,
+      'id': <ANY>,
+      'labels': set({
+      }),
+      'name': None,
+      'object_id_base': 'Timer end',
+      'options': dict({
+      }),
+      'original_device_class': <SensorDeviceClass.TIMESTAMP: 'timestamp'>,
+      'original_icon': None,
+      'original_name': 'Timer end',
+      'platform': 'vesync',
+      'previous_unique_id': None,
+      'suggested_object_id': None,
+      'supported_features': 0,
+      'translation_key': 'timer_end',
+      'unique_id': 'neoclassic650s-timer_end',
+      'unit_of_measurement': None,
+    }),
+    EntityRegistryEntrySnapshot({
+      'aliases': list([
+        None,
+      ]),
+      'area_id': None,
+      'capabilities': dict({
+        <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+      }),
+      'config_entry_id': <ANY>,
+      'config_subentry_id': None,
+      'device_class': None,
+      'device_id': <DeviceEntry identifiers=[('vesync', 'neoclassic650s')]>,
+      'disabled_by': None,
+      'domain': 'sensor',
       'entity_category': None,
       'entity_id': 'sensor.neoclassic_650s_temperature',
       'has_entity_name': True,
@@ -3517,6 +3793,20 @@
       'unit_of_measurement': <UnitOfTemperature.CELSIUS: '°C'>,
     }),
   ])
+# ---
+# name: test_sensor_state[NeoClassic 650S][sensor.neoclassic_650s_current_mist_level]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'NeoClassic 650S Current mist level',
+      <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.neoclassic_650s_current_mist_level',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': '2',
+  })
 # ---
 # name: test_sensor_state[NeoClassic 650S][sensor.neoclassic_650s_humidity]
   StateSnapshot({
@@ -3548,6 +3838,20 @@
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': '26.6666666666667',
+  })
+# ---
+# name: test_sensor_state[NeoClassic 650S][sensor.neoclassic_650s_timer_end]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'timestamp',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'NeoClassic 650S Timer end',
+    }),
+    'context': <ANY>,
+    'entity_id': 'sensor.neoclassic_650s_timer_end',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
   })
 # ---
 # name: test_sensor_state[Outlet][devices]

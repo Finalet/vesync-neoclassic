@@ -15,13 +15,15 @@ It replaces the built-in VeSync integration while it is installed. Remove it onc
 
 | Entity | What it does |
 | --- | --- |
-| `humidifier.<name>` | On/off, mode (Auto, Normal = manual, Sleep), target humidity 20–90 %, current humidity |
+| `humidifier.<name>` | On/off, mode (Auto, Normal = manual, Sleep), target humidity 20–90 %, current humidity. Its action shows Humidifying, Idle (tank empty or lifted, or auto stop reached the target) or Off. |
 | `number.<name>_mist_level` | Mist level 1–5 (manual mode) |
 | `light.<name>_night_light` | Night light on/off, brightness, and warm-to-cool white from 1700 K to 5500 K |
 | `select.<name>_auto_mode_preference` | Smart, Turbo, Moderate or Gentle. Choosing one also switches the humidifier to Auto, as the app does. |
 | `switch.<name>_display` | Front panel display. The unit only accepts this while it is on. |
 | `switch.<name>_auto_off` | Auto stop when the target humidity is reached |
 | `sensor.<name>_humidity` / `sensor.<name>_temperature` | Room humidity and temperature |
+| `sensor.<name>_current_mist_level` | The mist level the unit is running at. Auto and Sleep choose it themselves. Diagnostic. |
+| `sensor.<name>_timer_end` | When a timer set in the VeSync app ends. Unknown when no timer is set. |
 | `binary_sensor.<name>_low_water` / `_water_tank_lifted` | Water empty and tank removed |
 
 ### Changes on top of PR #538
@@ -33,7 +35,7 @@ It replaces the built-in VeSync integration while it is installed. Remove it onc
 ### Not supported (yet)
 
 - **The second night light preset.** The app can flip between two saved brightness levels; the command for that hasn't been captured yet. Brightness and color temperature themselves work.
-- **Timers and schedules from the VeSync app.** Use Home Assistant automations instead.
+- **Setting timers and schedules.** A timer set in the VeSync app shows in the timer end sensor, but Home Assistant can't set one. Use automations instead.
 - **Auto stop** hasn't been confirmed on a real 650S. If the switch gives an error, the device doesn't accept it.
 
 ## Install

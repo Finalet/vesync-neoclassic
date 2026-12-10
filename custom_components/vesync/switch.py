@@ -19,6 +19,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .common import (
     is_fan,
     is_humidifier,
+    is_neoclassic,
     is_outlet,
     is_purifier,
     is_wall_switch,
@@ -35,7 +36,6 @@ from .pyvesync.base_devices import (
 )
 from .pyvesync.const import DeviceStatus
 from .pyvesync.device_container import DeviceContainer
-from .pyvesync.devices.vesynchumidifier import NeoClassic650s
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -57,10 +57,7 @@ def _toggle_display(device: VeSyncBaseDevice, *args: Any) -> Awaitable[bool]:
     """Toggle display on."""
     # The NeoClassic refuses display changes while it is off, with an error
     # code that pyvesync reports as a mist level error.
-    if (
-        isinstance(device, NeoClassic650s)
-        and device.state.device_status != DeviceStatus.ON
-    ):
+    if is_neoclassic(device) and device.state.device_status != DeviceStatus.ON:
         raise HomeAssistantError(
             translation_domain=DOMAIN, translation_key="display_requires_power"
         )

@@ -32,6 +32,7 @@ from homeassistant.util.variance import ignore_variance
 from .common import (
     is_air_fryer,
     is_humidifier,
+    is_neoclassic,
     is_outlet,
     is_pedestal_fan,
     is_purifier,
@@ -87,6 +88,14 @@ def _get_cook_time_remaining(state: FryerState) -> int | None:
     if state.cook_status not in RUNNING_STATUSES or state.last_timestamp is None:
         return None
     return state.total_time_remaining
+
+
+def _get_timer_remaining(device: VeSyncBaseDevice) -> int | None:
+    """Return the seconds left on the device's timer while it runs."""
+    timer = device.state.timer
+    if timer is None or not timer.running:
+        return None
+    return timer.time_remaining
 
 
 def _end_time(remaining: int) -> datetime:
@@ -250,6 +259,24 @@ SENSORS: tuple[VeSyncSensorEntityDescription, ...] = (
         exists_fn=is_humidifier,
     ),
     VeSyncSensorEntityDescription(
+        key="current_mist_level",
+        translation_key="current_mist_level",
+        state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        # The level the unit is misting at, which Auto and Sleep pick themselves
+        value_fn=lambda device: device.state.mist_level,
+        exists_fn=is_humidifier,
+    ),
+    VeSyncSensorEntityDescription(
+        key="timer_end",
+        translation_key="timer_end",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        value_fn=_get_timer_remaining,
+        end_time_from_remaining=True,
+        # Other humidifiers keep a timer after it is cancelled in the app
+        exists_fn=is_neoclassic,
+    ),
+    VeSyncSensorEntityDescription(
         key="temperature",
         device_class=SensorDeviceClass.TEMPERATURE,
         native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
@@ -409,6 +436,8 @@ class VeSyncSensorEntity(VeSyncBaseEntity[VeSyncBaseDevice], SensorEntity):
         self._end_time_variance: timedelta | None = None
         self._get_end_time: Callable[[int], datetime] | None = None
         if description.end_time_from_remaining:
+            # Humidifier timers come from a cloud status that can lag a minute
+            # or more, so they get the wider variance too.
             self._end_time_variance = (
                 END_TIME_VARIANCE_SECONDS
                 if rgetattr(device, "time_units") == TimeUnits.SECONDS
@@ -419,22 +448,24 @@ class VeSyncSensorEntity(VeSyncBaseEntity[VeSyncBaseDevice], SensorEntity):
     @override
     def native_value(self) -> StateType | datetime:
         """Return the state of the sensor."""
+        value: StateType
         if self.entity_description.state_value_fn is not None:
             if self._fryer_state is None:
                 return None
             value = self.entity_description.state_value_fn(self._fryer_state)
-            if self._end_time_variance is None:
-                return value
-            if value is None:
-                # Paused, stopped or done: the next cook starts from a fresh end time.
-                self._get_end_time = None
-                return None
-            if self._get_end_time is None:
-                self._get_end_time = ignore_variance(_end_time, self._end_time_variance)
-            return self._get_end_time(int(value))
-        if self.entity_description.value_fn is None:
+        elif self.entity_description.value_fn is not None:
+            value = self.entity_description.value_fn(self.device)
+        else:
             return None
-        return self.entity_description.value_fn(self.device)
+        if self._end_time_variance is None:
+            return value
+        if value is None:
+            # Paused, stopped or done: the next run starts from a fresh end time.
+            self._get_end_time = None
+            return None
+        if self._get_end_time is None:
+            self._get_end_time = ignore_variance(_end_time, self._end_time_variance)
+        return self._get_end_time(int(value))
 
     @property
     @override

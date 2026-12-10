@@ -7,6 +7,7 @@ from homeassistant.components.humidifier import (
     MODE_AUTO,
     MODE_NORMAL,
     MODE_SLEEP,
+    HumidifierAction,
     HumidifierDeviceClass,
     HumidifierEntity,
     HumidifierEntityFeature,
@@ -208,3 +209,22 @@ class VeSyncHumidifierHA(VeSyncBaseEntity[VeSyncHumidifier], HumidifierEntity):
     def is_on(self) -> bool:
         """Return True if device is on."""
         return self.device.state.device_status == DeviceStatus.ON
+
+    @property
+    @override
+    def action(self) -> HumidifierAction:
+        """Return whether the device is humidifying right now.
+
+        A unit that is on stops misting when its tank is empty or lifted, and
+        when automatic stop has reached the target humidity.
+        """
+        state = self.device.state
+        if state.device_status != DeviceStatus.ON:
+            return HumidifierAction.OFF
+        if (
+            state.water_lacks
+            or state.water_tank_lifted
+            or state.auto_stop_target_reached
+        ):
+            return HumidifierAction.IDLE
+        return HumidifierAction.HUMIDIFYING

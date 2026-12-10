@@ -140,8 +140,14 @@
           "standby": "mdi:power-standby"
         }
       },
+      "current_mist_level": {
+        "default": "mdi:water-percent"
+      },
       "hepa_filter_life": {
         "default": "mdi:air-filter"
+      },
+      "timer_end": {
+        "default": "mdi:timer-outline"
       },
       "voc": {
         "default": "mdi:molecule"

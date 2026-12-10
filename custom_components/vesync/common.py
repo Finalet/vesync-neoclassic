@@ -11,6 +11,7 @@ from .pyvesync.base_devices.purifier_base import VeSyncPurifier
 from .pyvesync.base_devices.vesyncbasedevice import VeSyncBaseDevice
 from .pyvesync.const import ProductTypes
 from .pyvesync.devices.vesyncfan import VeSyncPedestalFan
+from .pyvesync.devices.vesynchumidifier import NeoClassic650s
 from .pyvesync.devices.vesyncswitch import VeSyncWallSwitch
 
 _LOGGER = logging.getLogger(__name__)
@@ -42,6 +43,11 @@ def is_humidifier(device: VeSyncBaseDevice) -> TypeGuard[VeSyncHumidifier]:
     """Check if the device represents a humidifier."""
 
     return device.product_type == ProductTypes.HUMIDIFIER
+
+
+def is_neoclassic(device: VeSyncBaseDevice) -> TypeGuard[NeoClassic650s]:
+    """Check if the device is a NeoClassic humidifier."""
+    return isinstance(device, NeoClassic650s)
 
 
 def has_white_nightlight(device: VeSyncBaseDevice) -> TypeGuard[VeSyncHumidifier]:
