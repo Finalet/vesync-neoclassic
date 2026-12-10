@@ -1,4 +1,4 @@
-# VeSync (NeoClassic 650S)
+# VeSync (NeoClassic)
 
 Home Assistant's own VeSync integration, with support for the **Levoit NeoClassic 650S** humidifier (`LUH-N651S`) and the NeoClassic Max (`LUH-N611S-WUSR`).
 
@@ -53,7 +53,7 @@ The integration uses the `vesync` domain, so it takes over from Home Assistant's
 HACS installs from a GitHub repository, so push this folder to a repository of your own first.
 
 1. **HACS → ⋮ → Custom repositories.** Add your repository's URL with the type **Integration**.
-2. Search for **VeSync (NeoClassic 650S)**, open it and choose **Download**.
+2. Search for **VeSync (NeoClassic)**, open it and choose **Download**.
 3. Restart Home Assistant.
 
 ### 2b. Install manually
