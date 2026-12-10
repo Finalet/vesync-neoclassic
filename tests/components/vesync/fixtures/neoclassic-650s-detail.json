@@ -1,0 +1,40 @@
+{
+  "traceId": "0",
+  "code": 0,
+  "msg": "request success",
+  "module": null,
+  "stacktrace": null,
+  "result": {
+    "traceId": "0",
+    "code": 0,
+    "result": {
+      "powerSwitch": 1,
+      "humidity": 42,
+      "targetHumidity": 55,
+      "virtualLevel": 3,
+      "mistLevel": 2,
+      "workMode": "autoPro",
+      "waterLacksState": 0,
+      "waterTankLifted": 0,
+      "autoStopSwitch": 1,
+      "autoStopState": 0,
+      "screenSwitch": 1,
+      "screenState": 1,
+      "scheduleCount": 0,
+      "timerRemain": 0,
+      "errorCode": 0,
+      "errorCodes": [],
+      "lampSwitch": 0,
+      "totalWorkTime": 0,
+      "autoPreference": 5,
+      "temperature": 800,
+      "nightLight": {
+        "nightLightSwitch": 1,
+        "brightness": 100,
+        "colorTemperature": 3400,
+        "nightLightLevel": 1,
+        "brightnessLevel2": 32
+      }
+    }
+  }
+}
